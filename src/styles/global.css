@@ -7,22 +7,43 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scrollbar-gutter: stable;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    background: linear-gradient(
-      180deg,
-      #ece4f6 0%,
-      #f0eaf8 8%,
-      #f5f1fb 16%,
-      #faf8fd 24%,
-      #ffffff 32%
-    );
-    background-color: #ffffff;
+    background-color: #fbfaf7;
+    font-feature-settings: "kern", "liga", "onum";
   }
 
   ::selection {
-    background: rgba(124, 92, 191, 0.15);
-    color: #1a1a2e;
+    background: rgba(122, 59, 46, 0.14);
+    color: #26241f;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7a3b2e;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .link {
+    @apply text-accent underline decoration-1 underline-offset-[3px] transition-colors hover:text-accent-hover;
+    text-decoration-color: rgba(122, 59, 46, 0.35);
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .quiet-link {
+    @apply text-ink-faint transition-colors hover:text-ink;
+  }
+}
+
+@layer components {
+  .page-title {
+    @apply text-[2.25rem] sm:text-[2.75rem] font-semibold leading-[1.15] tracking-[-0.015em] text-ink;
   }
 }

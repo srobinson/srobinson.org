@@ -2,7 +2,7 @@
 title: "Your agent starts every session stupid"
 description: "The ephemeral agent problem. Context windows fill and die. The next agent starts empty. What carries forward is what you feed it, and most systems feed garbage."
 date: 2026-03-19
-tags: ["agents", "memory", "helioy"]
+tags: ["agents", "memory"]
 draft: false
 ---
 
