@@ -1,0 +1,4 @@
+[[seam]]
+name = "all"
+purpose = "Personal site and blog: Astro pages, content collection, Tailwind theme, Vercel deploy."
+globs = ["**"]
