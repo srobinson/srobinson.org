@@ -33,7 +33,7 @@ Start here, then [verification-gates.md](verification-gates.md) for the build ga
 ## Rules
 
 - Post frontmatter needs `title`, `description` and `date`; `tags` defaults to an empty list and `draft` to false (`code:src/content.config.ts#schema`).
-- Drafts are hidden only from the home page query (`code:src/pages/index.astro#draft`); `getStaticPaths` builds every post, drafts included, so a draft is published at its URL and listed in the sitemap (`code:src/pages/blog/[...slug].astro#getStaticPaths`).
+- Drafts are never built: `getStaticPaths` skips posts with `draft: true`, so a draft has no URL and, since the sitemap lists only built pages, no sitemap entry (`code:src/pages/blog/[...slug].astro#getStaticPaths`).
 - The home page lists no posts and nav has no post link, so posts are reachable only by direct URL and the sitemap (`code:src/pages/index.astro#description`).
 - Images are not optimised: the image service is the no-op entrypoint (`code:astro.config.mjs#noop`); files in `public/` are referenced by absolute path.
 - The site carries no photo or avatar: pages, meta and JSON-LD reference no image of him (`code:src/components/Head.astro#summary`). A change of domain must also change `site` in `code:astro.config.mjs#site`, which sets canonical URLs and the sitemap.
