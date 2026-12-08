@@ -1,0 +1,70 @@
+# srobinson.org system map
+<!-- lilo-page kind=index schema=1 -->
+<!-- lilo-covers package.json package-lock.json astro.config.mjs tailwind.config.mjs tsconfig.json vercel.json src/content.config.ts src/pages/** src/layouts/Base.astro src/components/Head.astro src/components/Nav.astro -->
+<!-- lilo-verified digest=54b2e0310ed90845 commit=219d61786c9d date=2026-12-08 -->
+
+> Stuart Robinson's personal site and blog: a static Astro site with Tailwind, built to `dist/` and deployed on Vercel.
+
+## Purpose and scope
+
+The site at `https://srobinson.org` (`code:astro.config.mjs#site`) introduces Stuart Robinson and his work on Helioy, and hosts his writing. The writing is planned as a 30-day series on building AI agent infrastructure (`code:src/pages/index.astro#Coming`); the first post opens it as day one, claimed by S1, unverified.
+
+Everything is prerendered: `output: "static"` in `code:astro.config.mjs#output`. There is no server code, API or database; Vercel builds with `npm run build` and serves `dist/` (`code:vercel.json#buildCommand`).
+
+## Responsibilities
+
+- Content: blog posts are Markdown files under `src/content/blog/`, loaded by the `blog` collection's glob loader and validated against its schema (`code:src/content.config.ts#blog`).
+- Routes: file based under `src/pages/`. `/` is the home page (`code:src/pages/index.astro#getCollection`), `/about` is static prose (`code:src/pages/about.astro#Helioy`), and `/blog/<id>/` renders one post (`code:src/pages/blog/[...slug].astro#getStaticPaths`).
+- Shell: every page renders through `code:src/layouts/Base.astro#slot`, which places `Head`, `Nav`, the page slot and `Footer`.
+- Metadata: `code:src/components/Head.astro#canonicalUrl` builds the canonical and Open Graph URL from the configured `site`; pages pass optional JSON-LD (`Person` on home, `BlogPosting` on posts) as the `jsonLd` prop.
+- Styling: Tailwind through `@astrojs/tailwind`, with the theme colours `surface`, `text`, `accent` and `border` in `code:tailwind.config.mjs#accent`; long form text uses the `prose` classes from `@tailwindcss/typography`; base styles and the page gradient live in `code:src/styles/global.css#body`.
+- Sitemap: `@astrojs/sitemap` writes `sitemap-index.xml` into `dist/` on build (`code:astro.config.mjs#sitemap`).
+
+## Reading path
+
+Start here, then [verification-gates.md](verification-gates.md) for the build gate. For code, read `code:astro.config.mjs#defineConfig`, then `code:src/content.config.ts#blog`, then the page files under `src/pages/`.
+
+## Vocabulary
+
+- Post: one Markdown file in the `blog` collection; its id (file name without extension) is its URL slug under `/blog/` (`code:src/pages/blog/[...slug].astro#slug`).
+- Draft: a post with `draft: true` in frontmatter; the field defaults to false (`code:src/content.config.ts#draft`).
+- Helioy: the agent infrastructure project the site promotes; the About page names its parts frontmatter-matters, context-matters and attention-matters (`code:src/pages/about.astro#Helioy`).
+- Signal per token: the author's stated quality measure for AI systems, the density of useful signal in each token a model processes (`code:src/pages/about.astro#Every`).
+
+## Rules
+
+- Post frontmatter needs `title`, `description` and `date`; `tags` defaults to an empty list and `draft` to false (`code:src/content.config.ts#schema`).
+- Drafts are hidden only from the home page query (`code:src/pages/index.astro#draft`); `getStaticPaths` builds every post, drafts included, so a draft is published at its URL and listed in the sitemap (`code:src/pages/blog/[...slug].astro#getStaticPaths`).
+- The home page sorts non draft posts newest first into `posts` but does not render them; its Articles section is static "Coming soon" text, so posts are reachable only by direct URL and the sitemap (`code:src/pages/index.astro#posts`).
+- Images are not optimised: the image service is the no-op entrypoint (`code:astro.config.mjs#noop`), and pages reference files in `public/` by absolute path.
+- The default social image is `https://srobinson.org/avatar.jpg` (`code:src/components/Head.astro#image`); a change of domain must also change `site` in `code:astro.config.mjs#site`, which sets canonical URLs and the sitemap.
+- Theme colours are named in `code:tailwind.config.mjs#colors`; use those names (`text-text-secondary`, `bg-surface-raised`, `text-accent`) over raw hex values in markup.
+- Node and npm versions are unpinned: `package.json` has no `engines` field and the repo has no version file (`code:package.json#scripts`).
+
+## Components
+
+none yet
+
+## Interactions
+
+none yet
+
+## Operations
+
+none yet
+
+## Decisions
+
+none yet
+
+## Gaps
+
+- Component pages for content, layout and styling are unwritten; the quick look tier maps them only in Responsibilities.
+- No tests, linter, formatter or type check exist; see [verification-gates.md](verification-gates.md#gates).
+- The intent that the series runs one post per day is claimed by S1, unverified; the collection holds only day one so far.
+
+## Sources
+
+| id | path | fingerprint | consulted | disposition | claims | watched |
+| --- | --- | --- | --- | --- | --- | --- |
+| S1 | src/content/blog/day-01-your-agent-starts-every-session-stupid.md | 8763b415cb64 | 2026-12-08 | used | index.md#purpose-and-scope, index.md#vocabulary, index.md#gaps | |
