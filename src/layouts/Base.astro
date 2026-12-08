@@ -7,28 +7,21 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
-  image?: string;
   type?: string;
   jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, image, type, jsonLd } = Astro.props;
+const { title, description, type, jsonLd } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <Head
-      title={title}
-      description={description}
-      image={image}
-      type={type}
-      jsonLd={jsonLd}
-    />
+    <Head title={title} description={description} type={type} jsonLd={jsonLd} />
   </head>
-  <body class="text-text font-sans min-h-screen flex flex-col">
+  <body class="bg-paper text-ink font-serif text-[1.125rem] sm:text-[1.1875rem] leading-[1.7] min-h-screen flex flex-col">
     <Nav />
-    <main class="flex-1 max-w-3xl mx-auto px-6 w-full">
+    <main class="flex-1 max-w-column mx-auto px-6 w-full">
       <slot />
     </main>
     <Footer />

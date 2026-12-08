@@ -2,18 +2,11 @@
 interface Props {
   title: string;
   description: string;
-  image?: string;
   type?: string;
   jsonLd?: Record<string, unknown>;
 }
 
-const {
-  title,
-  description,
-  image = "https://srobinson.org/avatar.jpg",
-  type = "website",
-  jsonLd,
-} = Astro.props;
+const { title, description, type = "website", jsonLd } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -22,12 +15,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
 <meta name="description" content={description} />
+<meta name="theme-color" content="#fbfaf7" />
 <link rel="canonical" href={canonicalUrl} />
 
-<!-- Open Graph -->
+<!-- Open Graph: text only, no image -->
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={image} />
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalUrl} />
 
@@ -35,7 +28,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={image} />
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -44,7 +36,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
   rel="stylesheet"
 />
 
