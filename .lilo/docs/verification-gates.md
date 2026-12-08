@@ -1,7 +1,7 @@
 # Verification gates
 <!-- lilo-page kind=gates schema=1 -->
 <!-- lilo-covers package.json package-lock.json vercel.json astro.config.mjs .gitignore -->
-<!-- lilo-verified digest=d4d9daab03dfda86 commit=219d61786c9d date=2026-12-08 -->
+<!-- lilo-verified digest=d4d9daab03dfda86 commit=348a8d0325b1 date=2026-12-08 -->
 
 Up: [srobinson.org system map](index.md)
 
@@ -32,4 +32,4 @@ none: no CI workflow is tracked. Vercel builds on deploy with `npm run build` an
 
 ## Expected failures
 
-none. A passing build prints a Browserslist "caniuse-lite is old" notice, and `npm ci` under npm 11 lists skipped install scripts for `esbuild`, `sharp` and `fsevents`; neither stops the build.
+none. Notices seen in the recorded run (2026-12-08, npm 11), which may or may not recur: the build printed a Browserslist "caniuse-lite is old" notice, which appears only when its data is old enough; `npm ci` listed install scripts it did not run for `esbuild`, `sharp` and `fsevents` (`sharp` and `fsevents` are optional, `fsevents` macOS only). Neither stopped the build.

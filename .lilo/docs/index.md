@@ -1,9 +1,9 @@
 # srobinson.org system map
 <!-- lilo-page kind=index schema=1 -->
-<!-- lilo-covers package.json package-lock.json astro.config.mjs tailwind.config.mjs tsconfig.json vercel.json src/content.config.ts src/pages/** src/layouts/Base.astro src/components/Head.astro src/components/Nav.astro -->
-<!-- lilo-verified digest=54b2e0310ed90845 commit=219d61786c9d date=2026-12-08 -->
+<!-- lilo-covers package.json package-lock.json astro.config.mjs tailwind.config.mjs tsconfig.json vercel.json src/content.config.ts src/pages/** src/layouts/Base.astro src/components/Head.astro src/components/Nav.astro src/styles/global.css src/content/blog/** -->
+<!-- lilo-verified digest=f48963241ae20294 commit=348a8d0325b1 date=2026-12-08 -->
 
-> Stuart Robinson's personal site and blog: a static Astro site with Tailwind, built to `dist/` and deployed on Vercel.
+> Stuart Robinson's personal site and blog: a static Astro site with Tailwind, built to `dist/` and configured for Vercel; live deployment is unverified.
 
 ## Purpose and scope
 
@@ -26,7 +26,7 @@ Start here, then [verification-gates.md](verification-gates.md) for the build ga
 
 ## Vocabulary
 
-- Post: one Markdown file in the `blog` collection; its id (file name without extension) is its URL slug under `/blog/` (`code:src/pages/blog/[...slug].astro#slug`).
+- Post: one Markdown file in the `blog` collection; the glob loader generates its id (a frontmatter `slug` when supplied, otherwise the slugified path relative to `src/content/blog/`), and the route passes that id through as its slug under `/blog/` (`code:src/pages/blog/[...slug].astro#slug`).
 - Draft: a post with `draft: true` in frontmatter; the field defaults to false (`code:src/content.config.ts#draft`).
 - Helioy: the agent infrastructure project the site promotes; the About page names its parts frontmatter-matters, context-matters and attention-matters (`code:src/pages/about.astro#Helioy`).
 - Signal per token: the author's stated quality measure for AI systems, the density of useful signal in each token a model processes (`code:src/pages/about.astro#Every`).

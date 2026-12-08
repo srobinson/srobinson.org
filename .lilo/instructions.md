@@ -15,8 +15,8 @@ Hazards:
 
 Docs: `.lilo/docs/`, start at `index.md`.
 - `index.md`: purpose, responsibilities, vocabulary, rules, sources.
-- `verification-gates.md`: build gate, hooks and CI (none), expected notices.
+- `verification-gates.md`: build gate, hooks and CI (none), possible build notices.
 
 <!-- lilo-onboarding status=complete-quick date=2026-12-08 schema=1 -->
-<!-- lilo-digest sha256:cc6cf1723ae6a178 .lilo/docs/verification-gates.md -->
-<!-- lilo-digest sha256:714cb8b3db0be564 .lilo/docs/index.md -->
+<!-- lilo-digest sha256:3c39e9d941442d27 .lilo/docs/verification-gates.md -->
+<!-- lilo-digest sha256:2a031bc62a8bd553 .lilo/docs/index.md -->
