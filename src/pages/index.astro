@@ -1,8 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 
-const description =
-  "Stuart Robinson is building Little Organs: working out how to harness AI agents so the work can be trusted, repeated, and delivered as instructed.";
+const description = "Stuart Robinson is building Lilo at Little Organs.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -14,24 +13,17 @@ const jsonLd = {
 };
 ---
 
-<Base title="Stuart Robinson" description={description} jsonLd={jsonLd}>
-  <section class="pt-20 sm:pt-28 pb-24 sm:pb-32">
+<Base title="Stuart Robinson" description={description} jsonLd={jsonLd} centered>
+  <section class="pt-16 pb-28 sm:pb-36">
     <h1 class="page-title">Stuart Robinson</h1>
 
     <p class="mt-5 text-[1.375rem] sm:text-[1.5rem] leading-snug italic text-ink-soft">
-      I'm building <a href="https://littleorgans.com" class="link">Little Organs</a>.
-    </p>
-
-    <p class="mt-10">
-      I put my career on hold to go deep into what super intelligent agents can do, and to work out
-      how to harness them so the work can be trusted, repeated, and delivered as instructed. The
-      challenge that absorbs me is context delivery: at scale, no single agent can hold the whole
-      picture. At Little Organs we're building Lilo, to make this way of working possible across
-      teams running thousands of agents.
+      I'm building Lilo at <a href="https://littleorgans.com" class="link">Little Organs</a>.
     </p>
 
     <p class="mt-8">
-      <a href="https://littleorgans.com" class="link">littleorgans.com</a>
+      I'm working out how to harness AI agents so the work can be trusted, repeated, and delivered
+      as instructed.
     </p>
   </section>
 </Base>

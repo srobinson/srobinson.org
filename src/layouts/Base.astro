@@ -9,9 +9,11 @@ interface Props {
   description: string;
   type?: string;
   jsonLd?: Record<string, unknown>;
+  /** Centre a short page's content vertically between nav and footer. */
+  centered?: boolean;
 }
 
-const { title, description, type, jsonLd } = Astro.props;
+const { title, description, type, jsonLd, centered = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,7 +23,12 @@ const { title, description, type, jsonLd } = Astro.props;
   </head>
   <body class="bg-paper text-ink font-serif text-[1.125rem] sm:text-[1.1875rem] leading-[1.7] min-h-screen flex flex-col">
     <Nav />
-    <main class="flex-1 max-w-column mx-auto px-6 w-full">
+    <main
+      class:list={[
+        "flex-1 max-w-column mx-auto px-6 w-full",
+        centered && "flex flex-col justify-center",
+      ]}
+    >
       <slot />
     </main>
     <Footer />
